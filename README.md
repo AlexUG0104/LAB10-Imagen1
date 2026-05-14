@@ -70,4 +70,11 @@ ucr-poster {
   - `poster-footer.js`: Envoltura para el pie del afiche.
 
 ## Cómo abrir el proyecto
-Simplemente abre el archivo `index.html` en cualquier navegador moderno (Chrome, Edge, Firefox). Al usar **ES Modules**, el navegador cargará automáticamente todos los archivos `.js` necesarios.
+1. Abre una terminal en la carpeta raíz del proyecto.
+2. Ejecuta el siguiente comando para levantar un servidor local:
+   ```bash
+   npx serve .
+   ```
+3. Abre el navegador en la dirección que indique la terminal (usualmente `http://localhost:3000`).
+
+Esto es necesario para que los módulos de JavaScript (`import/export`) funcionen correctamente debido a las políticas de seguridad (CORS) de los navegadores modernos.
