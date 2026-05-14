@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mural UCR - Web Components</title>
+  <meta name="description" content="Afiche interactivo de la UCR refactorizado con Web Components puros.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Importamos el punto de entrada de los componentes -->
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+
+  <!-- Componente Principal del Afiche -->
+  <ucr-poster id="main-poster">
+    
+    <!-- Título con Atributos Reactivos -->
+    <poster-title 
+      slot="title" 
+      titulo-linea-1="LA SEDE" 
+      titulo-linea-2="TE" 
+      titulo-linea-3="ACOMPAÑA" 
+      signo="!">
+    </poster-title>
+    
+    <!-- Mensaje Central -->
+    <poster-message 
+      slot="message" 
+      frase="El respeto no se negocia" 
+      resaltado="¡Pará ya de acosar!">
+    </poster-message>
+    
+    <!-- Sección de Código QR -->
+    <poster-qr 
+      slot="qr" 
+      texto-qr="Si necesitas ayuda escanea este QR" 
+      qr-src="Imagenes/qr.png">
+    </poster-qr>
+    
+    <!-- Imagen de la Persona -->
+    <poster-person 
+      slot="person" 
+      persona-src="Imagenes/persona.png">
+    </poster-person>
+    
+    <!-- Pie de página con Logo -->
+    <poster-footer slot="footer">
+      <poster-logo logo-src="Imagenes/logo-ucr.png"></poster-logo>
+    </poster-footer>
+
+  </ucr-poster>
+
+</body>
+</html>

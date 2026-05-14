@@ -1,0 +1,78 @@
+/* Estilos Globales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d9d9d9;
+  font-family: 'Arial', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Personalización del Web Component mediante Variables CSS */
+ucr-poster {
+  --poster-bg-1: #d8b86a;
+  --poster-bg-2: #efd28b;
+  --poster-border: #2d2d2d;
+  --poster-blue: #62b5ff;
+  --poster-white: #fff3d8;
+  --poster-purple: #9a4ed1;
+  --poster-text: #7c5fa8;
+  --poster-width: 360px;
+  --poster-height: 640px;
+}
+
+/* Personalización mediante CSS Parts */
+
+/* Agregamos una sombra y una transición suave al contenedor principal */
+ucr-poster::part(poster) {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efecto hover sobre el afiche completo */
+ucr-poster:hover::part(poster) {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Ajustamos el título desde afuera */
+poster-title::part(title) {
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+  transform-origin: center;
+}
+
+/* Cambiamos el estilo de la sección QR */
+poster-qr::part(qr) {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Podemos modificar el mensaje central */
+poster-message::part(message) {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Ajustes a la imagen de la persona */
+poster-person::part(person) {
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+}
+
+/* Animación extra para el logo */
+poster-logo::part(logo) {
+  cursor: pointer;
+  filter: saturate(1.2);
+}
+
+/* Estilo para el footer */
+poster-footer::part(footer) {
+  background: linear-gradient(to top, rgba(0,0,0,0.05), transparent);
+}
